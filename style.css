@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Noto Sans KR", sans-serif;
+  background: #fdfdfb;
+}
+
+/* 화면 가운데에 map 하나만 */
+.map {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.map-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+}
+
+.map-image {
+  width: 100%;
+  height: auto; /* 비율 유지 */
+  display: block;
+}
+
+/* ---- 방 오버레이 ---- */
+
+.room {
+  position: absolute;
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+  background-color: transparent;
+  transition: background-color 0.3s ease;
+}
+
+/* 예약된 상태 (30초 이내) */
+.room.occupied {    
+  background-color: rgba(118, 255, 150, 0.45);
+}
+
+/* 30초가 지난 상태 */
+.room.expired {
+  background-color: rgba(255, 0, 0, 0.25);
+}
+
+.room-content {
+  width: 100%;
+}
+
+.room-name {
+  font-size: 24px;      /* 기존보다 크게 */
+  font-weight: 700;     /* 볼드 */
+  color: #000;          /* 진한 검정 */
+
+}
+
+.room-time {
+  font-size: 21px;
+  color: #444;
+}
+
+/* X 버튼: 내용 있을 때만 보이게 */
+.room-clear {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+
+  /* 크기 키우기 */
+  width: 26px;
+  height: 26px;
+
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+
+  /* 글자 조금 크게 */
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+
+  background: rgba(0, 0, 0, 0.18);
+  color: #333;
+
+  display: none; /* 내용 있을 때만 보이게 */
+}
+
+.room.has-value .room-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 10 - Record 방: 비활성화 (클릭 불가 + 시각적으로 잠김 느낌) */
+.room.disabled {
+  cursor: not-allowed;
+
+  /* 살짝 진한 회색 + 약간 투명 */
+  background-color: rgba(224, 222, 222, 0.657);
+
+  /* 테두리도 "잠김" 느낌으로 점선 */
+  border: 2px dashed rgba(158, 158, 158, 0.9);
+
+  /* 글자/내용도 좀 죽여주고 싶으면 주석 풀어도 됨 */
+  /* color: #555; */
+}
+
+/* 비활성화 방에는 X 버튼도 안 보이게 */
+.room.disabled .room-clear {
+  display: none !important;
+}
+
+/* ---- 각 방 위치 (이미 계산해서 맞춘 좌표 그대로 사용) ---- */
+/* top / left / width / height 모두 % */
+
+.room[data-room="1"]  { left: 86.25%; top: 48.55%; width: 12.34%; height: 30.40%; }
+.room[data-room="2"]  { left: 78.67%; top: 79.31%; width: 19.87%; height: 18.78%; }
+.room[data-room="3"]  { left: 67.44%; top: 73.14%; width: 11.02%; height: 25.14%; }
+.room[data-room="4"]  { left: 67.29%; top: 49.09%; width: 10.97%; height: 23.59%; }
+
+.room[data-room="5"]  { left: 45.90%; top: 2.18%;  width: 10.97%; height: 23.05%; }
+.room[data-room="6"]  { left: 34.68%; top: 2.18%;  width: 10.97%; height: 23.14%; }
+.room[data-room="7"]  { left: 23.46%; top: 2.18%;  width: 10.87%; height: 23.50%; }
+.room[data-room="8"]  { left: 12.08%; top: 2.00%;  width: 11.07%; height: 23.77%; }
+.room[data-room="9"]  { left: 0.96%;  top: 2.00%;  width: 10.92%; height: 23.59%; }
+
+.room[data-room="10"] { left: 0.96%;  top: 32.94%; width: 14.86%; height: 23.23%; }
+.room[data-room="11"] { left: 16.03%; top: 32.94%; width: 13.60%; height: 23.23%; }
+.room[data-room="12"] { left: 29.83%; top: 33.21%; width: 13.30%; height: 23.05%; }
+.room[data-room="13"] { left: 43.43%; top: 33.12%; width: 13.35%; height: 23.14%; }
+
+.room[data-room="14"] { left: 12.39%; top: 56.81%; width: 22.24%; height: 20.42%; }
+.room[data-room="15"] { left: 34.83%; top: 56.81%; width: 22.04%; height: 20.78%; }
+
