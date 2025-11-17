@@ -1,16 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
   // ====== 시간 설정 (여기 숫자만 바꾸면 됨) ======
-  // 노란색(예약됨) 상태 유지 시간 (초)
-  const EXPIRE_AFTER_SECONDS = 30;
+  // 노란색/회색(예약됨) 상태 유지 시간 (초)
+  const EXPIRE_AFTER_SECONDS = 2;
   // 빨간색 상태로 바뀐 뒤, 자동 리셋까지 걸리는 시간 (초)
-  const RESET_AFTER_SECONDS = 40;
+  const RESET_AFTER_SECONDS = 4;
 
   const EXPIRE_AFTER_MS = EXPIRE_AFTER_SECONDS * 1000;
   const RESET_AFTER_MS = RESET_AFTER_SECONDS * 1000;
   // ============================================
 
   const STORAGE_KEY = "practice_rooms_state_v1";
-  const DISABLED_ROOMS = ["1", "2", "10"]; // 🔒 여기 방들은 클릭 불가
 
   const rooms = document.querySelectorAll(".room");
   const roomTimers = {}; // 방별 타이머 저장용
@@ -39,22 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // -------- 방 클릭 / X 버튼 설정 --------
   rooms.forEach((room) => {
-    const roomNumber = room.getAttribute("data-room");
     const clearBtn = room.querySelector(".room-clear");
-
-    // 1, 2, 10번 방: 비활성화 (클릭 불가)
-    if (DISABLED_ROOMS.includes(roomNumber)) {
-      room.classList.add("disabled"); // CSS에서 시각적으로 잠금 표시
-
-      // 혹시 예전에 저장된 기록이 있으면 지우기
-      if (state[roomNumber]) {
-        delete state[roomNumber];
-        saveState(state);
-      }
-      return; // 이 방에는 클릭/타이머 이벤트 안 걸기
-    }
-
-    // === 일반 방들만 아래 로직 적용 ===
 
     // 방 클릭 → 이름 입력 팝업
     room.addEventListener("click", (event) => {
@@ -139,7 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const now = Date.now();
     const elapsed = now - createdAt;
 
-    // 완전히 수명 다한 경우 (노랑 + 빨강 둘 다 끝난 시점)
+    // 완전히 수명 다한 경우 (노랑/회색 + 빨강 둘 다 끝난 시점)
     if (elapsed >= EXPIRE_AFTER_MS + RESET_AFTER_MS) {
       clearBooking(roomEl);
       return;
@@ -147,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let timers = {};
 
-    // 아직 노랑 단계면: 남은 시간만큼 있다가 빨강으로
+    // 아직 예약(노랑/회색) 단계면: 남은 시간만큼 있다가 빨강으로
     if (elapsed < EXPIRE_AFTER_MS) {
       const remainingExpire = EXPIRE_AFTER_MS - elapsed;
 
@@ -200,13 +184,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const now = Date.now();
 
     Object.entries(state).forEach(([roomNumber, info]) => {
-      // 비활성화 방(1, 2, 10)은 상태 복구/적용 안 함
-      if (DISABLED_ROOMS.includes(roomNumber)) {
-        delete state[roomNumber];
-        saveState(state);
-        return;
-      }
-
       const roomEl = document.querySelector(
         `.room[data-room="${roomNumber}"]`
       );

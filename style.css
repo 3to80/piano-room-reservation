@@ -47,6 +47,14 @@ body {
   transition: background-color 0.3s ease;
 }
 
+.room[data-room="1"],
+.room[data-room="2"],
+.room[data-room="3"],
+.room[data-room="10"] {
+  background-color: rgba(222, 221, 221, 0.6);
+}
+
+
 /* 예약된 상태 (30초 이내) */
 .room.occupied {    
   background-color: rgba(118, 255, 150, 0.45);
@@ -126,6 +134,10 @@ body {
 /* ---- 각 방 위치 (이미 계산해서 맞춘 좌표 그대로 사용) ---- */
 /* top / left / width / height 모두 % */
 
+
+
+
+
 .room[data-room="1"]  { left: 86.25%; top: 48.55%; width: 12.34%; height: 30.40%; }
 .room[data-room="2"]  { left: 78.67%; top: 79.31%; width: 19.87%; height: 18.78%; }
 .room[data-room="3"]  { left: 67.44%; top: 73.14%; width: 11.02%; height: 25.14%; }
@@ -145,3 +157,15 @@ body {
 .room[data-room="14"] { left: 12.39%; top: 56.81%; width: 22.24%; height: 20.42%; }
 .room[data-room="15"] { left: 34.83%; top: 56.81%; width: 22.04%; height: 20.78%; }
 
+
+.entrance-area {
+  position: absolute;
+  /* 대략 아래쪽 중앙에 위치하게 설정 */
+  left: 57%;
+  top: 91%;
+  width: 10.3%;
+  height: 7.5%;
+  background-color: rgba(61, 61, 61, 0.55);
+  border-radius: 4px;
+  pointer-events: none; /* 클릭 이벤트는 뒤 방들에 가게 */
+}
